@@ -1,0 +1,33 @@
+server:
+  port: 8080
+assistant:
+  ollama:
+    base-url: http://localhost:11434
+    model: mistral
+# Configuration de l'application
+spring:
+  security:
+    enabled: false
+  application:
+    name: qualiteProject
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+  
+  # Configuration de la base de données
+  datasource:
+    url: jdbc:postgresql://192.168.111.2:5432/qualite
+    username: solubat
+    password: solubat
+    driver-class-name: org.postgresql.Driver
+  
+  # Configuration JPA et Hibernate
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: qualite
+    hibernate:
+      ddl-auto: update
+      
